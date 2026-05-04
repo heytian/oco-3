@@ -372,12 +372,16 @@ function resize(){
 
 const TAU = Math.PI * 2;
 
-// ── COLOUR PALETTE (24 distinct city colours) ────────────────────
+// ── COLOUR PALETTE (48 distinct city colours — enables unlimited city selection) ────
 const PAL = [
   "#FF6B6B","#FFD93D","#6BCB77","#4D96FF","#FF9A3C","#C77DFF",
   "#00C9A7","#F72585","#4CC9F0","#FFBA08","#80B918","#E63946",
   "#06D6A0","#118AB2","#FFB4A2","#B5179E","#43AA8B","#F4A261",
-  "#E9C46A","#264653","#A8DADC","#E76F51","#2EC4B6","#CBFF8C"
+  "#E9C46A","#264653","#A8DADC","#E76F51","#2EC4B6","#CBFF8C",
+  "#FF6BA6","#A6F3D0","#FFC93C","#749DFF","#D4A574","#B4AAF8",
+  "#35E3B1","#FF6FA0","#36C5F0","#FFC85C","#97D700","#F44747",
+  "#01BAEF","#FFAE65","#8AC926","#C5E1A5","#60A5FA","#F97316",
+  "#14B8A6","#F43F5E","#22C55E","#3B82F6","#EC4899","#8B5CF6"
 ];
 
 // ── VIEW NAMES ────────────────────────────────────────────────────
@@ -1010,10 +1014,10 @@ function drawDots(proj,opts={}){
     ctx.fillStyle=sizeByXco2?sifColorAlpha(sv,.85):col; ctx.fill();
     if(sizeByXco2){ctx.strokeStyle=col; ctx.lineWidth=2.5; ctx.stroke();}
     else {ctx.strokeStyle=ha(col,.95); ctx.lineWidth=1.4; ctx.stroke();}
-    if(labels&&!sizeByXco2){
+    if(labels&&!sizeByXco2&&S.sel.length<=24){
       ctx.font="bold 10.5px Segoe UI,sans-serif";
       ctx.fillStyle=col; ctx.textAlign="left"; ctx.textBaseline="middle";
-      ctx.fillText(c.name.split(" ")[0],p[0]+r+4,p[1]);
+      ctx.fillText(c.name,p[0]+r+4,p[1]);
     }
     if(sizeByXco2){
       const co2val=mo?(CO2_MONTHLY[name]||{})[mo]:cityStats(name)?.avg;
@@ -2560,12 +2564,12 @@ function toggleCity(name){
 }
 function addCity(name){
   if(S.sel.includes(name)) return;
-  S.sel.push(name); S.colors[name]=PAL[S.sel.length-1];
+  S.sel.push(name); S.colors[name]=PAL[(S.sel.length-1)%PAL.length];
   rebuildChips(); updateMonthsHint();
 }
 function removeCity(name){
   S.sel=S.sel.filter(n=>n!==name); delete S.colors[name];
-  S.sel.forEach((n,i)=>{S.colors[n]=PAL[i];});
+  S.sel.forEach((n,i)=>{S.colors[n]=PAL[i%PAL.length];});
   rebuildChips(); updateMonthsHint();
 }
 function rebuildChips(){
