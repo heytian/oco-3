@@ -1574,13 +1574,13 @@
       let r, g, b;
       if (t < 0.55) {
         const u = t / 0.55;
-        // white -> bright red
+        // white -> bright red (255,62,62)
         r = Math.round(255 + (255 - 255) * u);
         g = Math.round(255 + (62 - 255) * u);
         b = Math.round(255 + (62 - 255) * u);
       } else {
         const u = (t - 0.55) / 0.45;
-        // bright red -> dark red
+        // bright red -> dark red (88,0,0)
         r = Math.round(255 + (88 - 255) * u);
         g = Math.round(62 + (0 - 62) * u);
         b = Math.round(62 + (0 - 62) * u);
@@ -1593,16 +1593,16 @@
       let r, g, b;
       if (t < 0) {
         const u = t + 1; // -1..0 -> 0..1
-        // dark blue (18,42,125) -> white
-        r = Math.round(18 + (255 - 18) * u);
-        g = Math.round(42 + (255 - 42) * u);
-        b = Math.round(125 + (255 - 125) * u);
+        // white -> red (mean)
+        r = Math.round(255 + (255 - 255) * u);
+        g = Math.round(255 + (62 - 255) * u);
+        b = Math.round(255 + (62 - 255) * u);
       } else {
         const u = t; // 0..1
-        // white -> dark red (130,16,16)
-        r = Math.round(255 + (130 - 255) * u);
-        g = Math.round(255 + (16 - 255) * u);
-        b = Math.round(255 + (16 - 255) * u);
+        // red -> dark red
+        r = Math.round(255 + (88 - 255) * u);
+        g = Math.round(62 + (0 - 62) * u);
+        b = Math.round(62 + (0 - 62) * u);
       }
       return `rgb(${r},${g},${b})`;
     }
@@ -1612,16 +1612,16 @@
       let r, g, b;
       if (t < 0) {
         const u = t + 1; // -1..0
-        // dark purple (84,22,115) -> white
-        r = Math.round(84 + (255 - 84) * u);
-        g = Math.round(22 + (255 - 22) * u);
-        b = Math.round(115 + (255 - 115) * u);
+        // white -> bright green (118,255,170)
+        r = Math.round(255 + (118 - 255) * u);
+        g = Math.round(255 + (255 - 255) * u);
+        b = Math.round(255 + (170 - 255) * u);
       } else {
         const u = t; // 0..1
-        // white -> dark green (8,92,34)
-        r = Math.round(255 + (8 - 255) * u);
-        g = Math.round(255 + (92 - 255) * u);
-        b = Math.round(255 + (34 - 255) * u);
+        // bright green (118,255,170) -> deep green (2, 33, 16)
+        r = Math.round(118 + (2 - 118) * u);
+        g = Math.round(255 + (33 - 255) * u);
+        b = Math.round(170 + (16 - 170) * u);
       }
       return `rgb(${r},${g},${b})`;
     }
