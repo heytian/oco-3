@@ -710,7 +710,7 @@
     /* View header bar */
     #vhdr {
       position: absolute;
-      top: 10px;
+      top: 42px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
@@ -1046,11 +1046,11 @@
     ];
 
     // ── VIEW NAMES ────────────────────────────────────────────────────
-    const VIEWS = ['Globe', 'Comparison', 'Pulse / Timeline', '', 'Scatter', 'Quadrant'];
+    const VIEWS = ['Globe', 'Comparison', '', '', 'Scatter', 'Quadrant'];
     const VHINTS = [
       'Rotating globe — click a city to select it',
       'Comparison map — size = XCO₂ deviation, colour = CO₂/SIF split',
-      'Pulse & Timeline — timeseries + heatgrid for selected cities',
+      '',
       '',
       'Scatter plot — customisable axes',
       'Quadrant view — 4-category median split'
@@ -1937,7 +1937,7 @@
       S._v2tlTog = null;
 
       // In-view mode toggle: Pulse <-> Timeline (combined tab behavior)
-      const tW = 154, tH = 24, tX = W - tW - 14, tY = 12;
+      const tW = 154, tH = 24, tX = W - tW - 14, tY = 8;
       S._v2tog = { x: tX, y: tY, w: tW, h: tH };
       ctx.fillStyle = "rgba(7,9,13,.92)";
       ctx.strokeStyle = "#1f2839"; ctx.lineWidth = 1;
@@ -1956,7 +1956,7 @@
       if (S.v2mode === 'timeline') {
         // Keep dual globes on left, but use timeline matrix on right
         const n2 = S.sel.length;
-        const labW = 124, legH = 56, topPad = 52;
+        const labW = 124, legH = 50, topPad = 56;
         const allMoSet2 = new Set();
         visibleSelectedNames().forEach(nm => filtMo(nm).forEach(m => allMoSet2.add(m)));
         const months = Array.from(allMoSet2).sort();
@@ -1970,7 +1970,7 @@
         const plotH = H - legH - rowsTop;
         const rowH2 = plotH / (n2 + .5);
         const bandGap = 2;
-        const bandH = Math.max(5, Math.min(12, rowH2 * .32));
+        const bandH = Math.max(5, rowH2 * 0.7); // Use 70% of row height, no 12px ceiling
 
         // Toggle for timeline metric mode (raw values vs difference from mean)
         const t2W = 204, t2H = 22, t2X = tX - t2W - 8, t2Y = tY + 1;
@@ -2113,6 +2113,8 @@
             const x = startX + j * cellW;
             const val = mo[m];
             const sv = sifMoAll[m] != null ? sifMoAll[m] : _sifSim(c.lat, m);
+            const bandH = rowH2 - bandGap * 3; // Use nearly full row height instead of capping at 12
+
             if (S.v2timelineMetric === 'raw') {
               // CO2 top band: white -> red (per-city scale)
               if (val !== undefined) {
@@ -2156,8 +2158,8 @@
           // Labels "CO2" and "SIF" at left of each band's row
           ctx.font = "7px Segoe UI,sans-serif"; ctx.fillStyle = "rgba(140,150,170,.75)";
           ctx.textAlign = "right"; ctx.textBaseline = "middle";
-          ctx.fillText("CO2", startX - 4, yCO2 + bandH / 2);
-          ctx.fillText("SIF", startX - 4, ySIF + bandH / 2);
+          // ctx.fillText("CO2", startX - 12, yCO2 + bandH / 2);
+          // ctx.fillText("SIF", startX - 12, ySIF + bandH / 2);
         });
         ctx.fillStyle = "#111"; ctx.fillRect(spX0 + labW, H - legH, W - (spX0 + labW), legH);
         ctx.fillStyle = "#aaa"; ctx.font = "9px Segoe UI,sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "top";
@@ -2168,7 +2170,7 @@
         ctx.restore();
         return;
       }
-      const topPad = 42, botPad = 34;
+      const topPad = 48, botPad = 34;
       const plotTop = topPad, plotBot = H - botPad;
       const rowH = (plotBot - plotTop) / Math.max(1, n);
 
@@ -2202,7 +2204,7 @@
       });
       // Axis titles (x-axis unchanged as requested)
       ctx.fillStyle = "#9aaacd"; ctx.font = "9px Segoe UI,sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-      ctx.fillText("XCO2 time series (per-city y-scale)", spX0, plotTop - 14);
+      // ctx.fillText("XCO2 time series (per-city y-scale)", spX0, plotTop - 14);
       ctx.save();
       ctx.translate(spX0 - 34, (plotTop + plotBot) / 2);
       ctx.rotate(-Math.PI / 2);
@@ -2210,7 +2212,7 @@
       ctx.fillText("Y axis: XCO2 (ppm, per row)", 0, 0);
       ctx.restore();
       ctx.fillStyle = "#9aaacd"; ctx.font = "9px Segoe UI,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "top";
-      ctx.fillText("X axis: Time (YYYY-MM)", spX0 + spW * .46, plotBot + 24);
+      // ctx.fillText("X axis: Time (YYYY-MM)", spX0 + spW * .46, plotBot + 24);
       ctx.restore();
 
       selNames.forEach((name, i) => {
